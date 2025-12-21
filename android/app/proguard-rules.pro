@@ -32,3 +32,6 @@
 -keepclassmembers class * {
     @com.google.gson.annotations.SerializedName <fields>;
 }
+
+# Google Play Core (for Flutter deferred components)
+-dontwarn com.google.android.play.core.**

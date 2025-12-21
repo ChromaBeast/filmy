@@ -1,6 +1,6 @@
 {
-    "name": "film_list",
-    "short_name": "film_list",
+    "name": "Filmy",
+    "short_name": "Filmy",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
