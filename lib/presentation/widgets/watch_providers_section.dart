@@ -176,31 +176,38 @@ class _WatchProvidersSectionState extends State<WatchProvidersSection> {
   Widget _buildProviderLogo(WatchProvider provider) {
     return Padding(
       padding: const EdgeInsets.only(right: 12),
-      child: Tooltip(
-        message: provider.providerName,
-        child: Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.4),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: provider.fullLogoPath != null
-                ? CachedNetworkImage(
-                    imageUrl: provider.fullLogoPath!,
-                    fit: BoxFit.cover,
-                    placeholder: (_, __) => _logoPlaceholder(provider),
-                    errorWidget: (_, __, ___) => _logoPlaceholder(provider),
-                  )
-                : _logoPlaceholder(provider),
+      child: GestureDetector(
+        onTap: () {
+          if (_providers?.link != null) {
+            _openLink(_providers!.link!);
+          }
+        },
+        child: Tooltip(
+          message: 'Tap to view ${provider.providerName}',
+          child: Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.4),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: provider.fullLogoPath != null
+                  ? CachedNetworkImage(
+                      imageUrl: provider.fullLogoPath!,
+                      fit: BoxFit.cover,
+                      placeholder: (_, __) => _logoPlaceholder(provider),
+                      errorWidget: (_, __, ___) => _logoPlaceholder(provider),
+                    )
+                  : _logoPlaceholder(provider),
+            ),
           ),
         ),
       ),
