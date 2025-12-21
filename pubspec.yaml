@@ -1,0 +1,36 @@
+name: film_list
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # State Management
+  flutter_bloc: ^9.1.1
+  equatable: ^2.0.7
+  
+  # Dependency Injection
+  get_it: ^9.2.0
+  
+  # Navigation
+  go_router: ^17.0.1
+  
+  # Network
+  http: ^1.6.0
+  
+  # UI
+  cached_network_image: ^3.4.1
+  url_launcher: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
