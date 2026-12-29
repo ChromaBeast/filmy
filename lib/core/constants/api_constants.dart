@@ -2,8 +2,8 @@
 class ApiConstants {
   ApiConstants._();
 
-  /// TMDB API Key - Replace with your own key from https://www.themoviedb.org/
-  static const String apiKey = '63dfb687fa4b97cf550a9b1687fd1830';
+  /// TMDB API key. Pass it at build time: --dart-define=TMDB_API_KEY=your_key
+  static const String apiKey = String.fromEnvironment('TMDB_API_KEY');
 
   /// Base URL for TMDB API
   static const String baseUrl = 'https://api.themoviedb.org/3';
