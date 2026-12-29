@@ -70,12 +70,12 @@ lib/
    flutter pub get
    ```
 
-3. Add your TMDB API key in `lib/data/services/movie_api_service.dart`
-
-4. Run the app
+3. Run the app with your TMDB API key
    ```bash
-   flutter run
+   flutter run --dart-define=TMDB_API_KEY=your_key
    ```
+
+   Pass the same flag to `flutter build`.
 
 ## 📦 Download
 
